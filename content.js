@@ -138,8 +138,15 @@ window.SITE = {
               built: "Our robot for Over Under, a game where robots score triballs into goals and elevate on a bar at the end of the match. I led the team through the season while still writing the robot's code.",
               enjoyed: "Helping teammates find their strengths and seeing the whole team improve.",
               learned: ["How to form a team", "Communicating with every team member", "Patiently teaching rookies so they stay engaged", "Picking alliance partners by studying their game style and strategy", "Setting a big goal and working toward it as a team"],
-              design: { tool: "CAD tool used", how: "Describe how you designed this robot: first sketches, the CAD model, what you changed after testing, and why.", images: [] },
-              photos: [], awards: []
+              design: { tool: "Autodesk Inventor", how: "I designed our first Over Under robot in Autodesk Inventor before we built it. In June 2023 I CADed the drivetrain, the flatapult launcher and the intake, then built the robot from the model. Later I ran CAD training for our rookies so builders could follow the model for future iterations.", images: [
+                { src: "photos/over-under-cad-robot.jpg", caption: "Full robot CAD: drivetrain, launcher and intake" },
+                { src: "photos/over-under-cad-drivetrain.jpg", caption: "Drivetrain CAD" }
+              ] },
+              photos: [
+                { src: "photos/over-under-robot-v1.jpg", caption: "Our first Over Under robot (July 2023)" },
+                { src: "photos/over-under-blocker.jpg", caption: "The improved blocker (December 2023)" },
+                { src: "photos/over-under-robot-final.jpg", caption: "Our final robot, painted blue (March 2024)" }
+              ], awards: []
             }
           ]
         },
