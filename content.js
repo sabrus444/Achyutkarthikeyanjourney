@@ -241,7 +241,7 @@ while(PID_dist_met() == false){
                 { src: "photos/over-under-robot-final.jpg", caption: "Our final robot, painted blue (March 2024)" },
                 { src: "photos/over-under-world-skills.jpg", caption: "World skills rankings: 95070C at #21 with 315 points (Programming 163)" }
               ], news: [
-                { title: "Middle school students compete in inaugural 'Gateway to the West' robotics competition", source: "WTOV9", date: "February 1, 2024", note: "the event where we won the Excellence Award", url: "https://wtov9.com/news/local/middle-school-students-compete-in-inaugural-gateway-to-the-west-robotics-competition" }
+                { title: "Middle school students compete in inaugural 'Gateway to the West' robotics competition", source: "WTOV9", date: "February 1, 2024", note: "includes a photo of me at the event where we won the Excellence Award", url: "https://wtov9.com/news/local/middle-school-students-compete-in-inaugural-gateway-to-the-west-robotics-competition" }
               ],
               awards: [
                 { name: "Design Award", event: "VEX Worlds Championship", year: "2023 - 2024" },
