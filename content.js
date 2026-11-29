@@ -273,7 +273,7 @@ while(PID_dist_met() == false){
               enjoyed: "Working at a much bigger scale, with real machining and a large team.",
               learned: ["How big engineering teams split up the work", "Larger motors, metal parts and safety", "The full engineering design process"],
                             photos: [
-                { src: "photos/frc-6036-reefscape-robot.jpg", caption: "Team 6036's Reefscape robot on the competition field (2025)" }
+                { src: "photos/frc-6036-reefscape-robot-full.jpg", caption: "Team 6036's Reefscape robot on the competition field (2025)" }
               ], links: [
                 { title: "Peninsula Robotics: Our Journey (2025 season)", source: "team6036.com", note: "I'm in the 2025 team photo with our robot", url: "https://www.team6036.com/our-journey-1" }
               ],
