@@ -232,7 +232,7 @@ while(PID_dist_met() == false){
                 ]
               },
               photos: [
-                { src: "photos/over-under-worlds-design-award.jpg", caption: "Accepting the Design Award for our team at VEX Worlds 2024" },
+                { src: "photos/over-under-worlds-design-award-full.jpg", caption: "Accepting the Design Award for our team at VEX Worlds 2024" },
                 { src: "photos/over-under-gateway-excellence.jpg", caption: "With the Excellence Award from the Gateway to the West Signature Event, which qualified us for Worlds (2024)" },
                 { src: "photos/over-under-robot-v1.jpg", caption: "Our first Over Under robot (July 2023)" },
                 { src: "photos/over-under-blocker.jpg", caption: "The improved blocker (December 2023)" },
