@@ -142,6 +142,95 @@ window.SITE = {
                 { src: "photos/over-under-cad-robot.jpg", caption: "Full robot CAD: drivetrain, launcher and intake" },
                 { src: "photos/over-under-cad-drivetrain.jpg", caption: "Drivetrain CAD" }
               ] },
+              deepDive: {
+                title: "Deep dive: my drivetrain PID",
+                tag: "Written and tuned by me",
+                intro: "Without PID, our robot drove inaccurately and the motors overheated: they rushed to the target, overshot it and kept fluctuating afterward. I wrote distance, turn and swing PID controllers in C++ so the robot drives straight, stops exactly on target and keeps the motors cool.",
+                sections: [
+                  { h: "The three tuning factors", items: [
+                    { b: "kp", t: "sets how fast the drivetrain reaches the target." },
+                    { b: "ki", t: "removes the small steady-state error left at the end." },
+                    { b: "kd", t: "damps the oscillations so the robot settles smoothly." },
+                    { t: "I raised kp until the robot reached the target with one or two oscillations, added kd until it stopped with none, then added ki to remove the last bit of error." }
+                  ] },
+                  { h: "How the code works", items: [
+                    { b: "dist_PID", t: "converts inches to motor degrees, averages all six drive motors and loops until the target is met." },
+                    { b: "Heading PID", t: "runs alongside it, using the inertial sensor to stop the robot drifting off a straight line." },
+                    { b: "Voltage limiter", t: "caps motor power. Without it, the motors would burn out within two autons." },
+                    { b: "PID_dist_met", t: "ends the move when the robot has settled on target, or when it times out." }
+                  ] }
+                ],
+                table: {
+                  head: ["Test", "kp, ki, kd", "What happened", "Runs on target", "Next step"],
+                  rows: [
+                    { cells: ["1", "0.3, 0, 0", "Took too long to reach the target", "20%", "Increase kp"] },
+                    { cells: ["2", "1.3, 0, 0", "Overshot and moved too quickly", "40%", "Decrease kp, add kd"] },
+                    { cells: ["3", "1, 0, 3", "Still oscillated a bit", "70%", "Increase kd"] },
+                    { cells: ["4", "1, 0, 5", "Reached the target without overshooting or fluctuating", "90%", "Goal met"], ok: true }
+                  ]
+                },
+                code: [
+                  { title: "PID output: calculating motor power", text: `
+// calculating the power output of the motor with the PID logic
+double PID_output_dist(double error, double preverror){
+  double integral = 0;
+  double pid_output = 0;
+
+  if(fabs(error) < inches_to_degrees(start_integral_dist)){
+    integral = integral + error;
+  }
+
+  if ((error > 0 && preverror < 0) || (error < 0 && preverror > 0)){
+    integral = 0;
+  }
+  pid_output = drivekp_dist*error + driveki_dist*integral + drivekd_dist*(error - preverror);
+
+  if(fabs(error) < inches_to_degrees(settling_error_dist)){
+    settling_time_dist = settling_time_dist + 10;
+  } else {
+    settling_time_dist = 0;
+  }
+
+  running_time_dist += 10;
+
+  return pid_output;
+}
+
+// Checking if the PID timed out in the first case and checking if the settling timed out in the second case
+bool PID_dist_met(){
+  if(running_time_dist >= dist_timeout){
+    dt_flag = 1;
+    return true;
+  }
+  if(settling_time_dist >= dist_settling_timeout){
+    dt_flag = 2;
+    return true;
+  }
+  return false;
+}` },
+                  { title: "Drive loop: distance PID with heading correction", text: `
+while(PID_dist_met() == false){
+  prev_dist_error = dist_error;
+  averagedist_left = (leftMotorF.position(rotationUnits::deg) + leftMotorM.position(rotationUnits::deg) +
+                      leftMotorB.position(rotationUnits::deg)) / 3;
+  averagedist_right = (rightMotorF.position(rotationUnits::deg) + rightMotorM.position(rotationUnits::deg) +
+                       rightMotorB.position(rotationUnits::deg)) / 3;
+  driveaverage_dist = (averagedist_left + averagedist_right) / 2;
+  dist_error = target_dist_degs - (driveaverage_dist - starting_average);
+
+  prev_head_error = head_error;
+  head_error = deg_sizer_180_to_180(target_heading - deg_sizer(inertial_deg.rotation()));
+
+  output_head = motor_volt_limit(PID_output_head(head_error, prev_head_error), head_max_voltage);
+  output_dist = motor_volt_limit(PID_output_dist(dist_error, prev_dist_error), dist_max_voltage);
+
+  LeftDriveSmart.spin(forward, (output_dist + output_head), volt);
+  RightDriveSmart.spin(forward, (output_dist - output_head), volt);
+
+  task::sleep(10);
+}` }
+                ]
+              },
               photos: [
                 { src: "photos/over-under-robot-v1.jpg", caption: "Our first Over Under robot (July 2023)" },
                 { src: "photos/over-under-blocker.jpg", caption: "The improved blocker (December 2023)" },

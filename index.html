@@ -109,6 +109,28 @@ details[open] .more .o{display:none}details:not([open]) .more .c{display:none}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:18px;border-top:1px solid var(--rule)}
 .cols p,.cols ul{margin:0;font-size:15px}.cols ul{padding-left:18px}.cols li+li{margin-top:4px}
 .design{margin-top:22px;border:1px solid var(--rule);border-radius:14px;background:var(--soft);padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}
+.dive{margin-top:22px;border:1px solid var(--rule);border-radius:14px;padding:20px;background:var(--bg)}
+.dive h5{margin:0;font:600 18px "Inter Tight",Inter,sans-serif}
+.dive .tag{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:6px;padding:2px 8px}
+.dive>p{margin:12px 0 0;font-size:15px}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+.dgrid h6{margin:0 0 6px;font:600 14px "Inter Tight",Inter,sans-serif}
+.dgrid ul{margin:0;padding-left:18px;font-size:14px;color:var(--mute)}.dgrid li+li{margin-top:4px}
+.dgrid li b{color:var(--ink)}
+.dtable{margin-top:16px;overflow-x:auto}
+.dtable table{width:100%;border-collapse:collapse;font-size:14px}
+.dtable th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--rule)}
+.dtable td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.dtable td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dtable tr.ok td{background:color-mix(in srgb,var(--acc) 8%,transparent);font-weight:500}
+.codewrap{margin-top:16px;border-radius:12px;overflow:hidden;border:1px solid #262a31}
+.codewrap summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#15171b;color:#eef0f3;cursor:pointer;list-style:none;font-size:14px;font-weight:600;grid-template-columns:none}
+.codewrap summary::-webkit-details-marker{display:none}
+.codewrap summary small{color:#9ba2ad;font-weight:500}
+.codewrap pre{margin:0;padding:14px 16px;background:#0f1114;color:#d6dae1;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;tab-size:2}
+.codewrap .cbar{display:flex;justify-content:flex-end;padding:8px 10px;background:#0f1114;border-top:1px solid #262a31}
+.codewrap .cbar button{font:500 13px Inter,sans-serif;min-height:34px;padding:0 12px;border-radius:8px;border:1px solid #353a43;background:#16191e;color:#eef0f3;cursor:pointer}
+@media(max-width:780px){.dgrid{grid-template-columns:minmax(0,1fr)}}
 .design.solo{grid-template-columns:minmax(0,1fr)}
 .design h5{margin:0;font:600 16px "Inter Tight",Inter,sans-serif}
 .tool{display:inline-block;margin-top:8px;font-size:13px;color:var(--mute);border:1px solid var(--rule);border-radius:6px;padding:2px 8px;background:var(--bg)}
@@ -268,6 +290,13 @@ function startSite(){
     const g=has||(d.cad!==false&&d.placeholders!==false)?`<div class="gallery">${gallery(d.images,[{t:'CAD screenshot',cad:1},{t:'Sketch or render',cad:1}])}</div>`:'';
     return `<div class="design${g?'':' solo'}"><div><h5>How I designed it</h5>${d.tool?`<span class="tool">${esc(d.tool)}</span>`:''}<p>${esc(d.how)}</p></div>${g}</div>`;
   };
+  const dive=v=>{
+    if(!v) return '';
+    const sec=(v.sections||[]).map(s=>`<div><h6>${esc(s.h)}</h6><ul>${(s.items||[]).map(x=>`<li>${x.b?`<b>${esc(x.b)}</b> `:''}${esc(x.t)}</li>`).join('')}</ul></div>`).join('');
+    const tb=v.table?`<div class="dtable"><table><thead><tr>${v.table.head.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${v.table.rows.map(r=>`<tr class="${r.ok?'ok':''}">${r.cells.map((c,ci)=>`<td class="${ci===1||ci===3?'num':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
+    const code=(v.code||[]).map((c,ci)=>`<details class="codewrap"><summary><span>${esc(c.title)}</span><small>Show code ▾</small></summary><pre><code>${esc(c.text.replace(/^\n+|\s+$/g,''))}</code></pre><div class="cbar"><button type="button" class="copy">Copy code</button></div></details>`).join('');
+    return `<div class="dive"><h5>${esc(v.title)}</h5>${v.tag?`<span class="tag">${esc(v.tag)}</span>`:''}${v.intro?`<p>${esc(v.intro)}</p>`:''}${sec?`<div class="dgrid">${sec}</div>`:''}${tb}${code}</div>`;
+  };
   const pics=it=>(it.photos||[]).some(x=>x&&x.src)?`<div class="gallery">${gallery(it.photos,[])}</div>`:'';
   const gameOk=it=>it.game&&!/^add /i.test(it.game);
   const learnedList=it=>`<ul>${(it.learned||[]).map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`;
@@ -279,13 +308,13 @@ function startSite(){
       return `${ballArt}${it.tagline?`<p class="tagline">${esc(it.tagline)}</p>`:''}
         <div class="pdr"><div><h4>The problem</h4><p>${esc(it.problem)}</p></div><div><h4>The design</h4><p>${esc(it.built)}</p></div><div><h4>The result</h4><p>${esc(it.result)}</p></div></div>
         <div class="cols" style="margin-top:20px;grid-template-columns:repeat(2,minmax(0,1fr))"><div><h4>What I enjoyed</h4><p>${esc(it.enjoyed)}</p></div><div><h4>What I learned</h4>${learnedList(it)}</div></div>
-        ${design(it.design)}${pics(it)}${it.awards===false?'':`<div class="awards">${awards(it.awards)}</div>`}
+        ${design(it.design)}${dive(it.deepDive)}${pics(it)}${it.awards===false?'':`<div class="awards">${awards(it.awards)}</div>`}
         ${(it.lineage||[]).length?`<div class="subh">Built on everything before it</div><table class="lin"><tbody>${it.lineage.map(l=>`<tr><td><a href="#${esc(l.link||'journey')}" data-open="${esc(l.link||'')}">From ${esc(l.from)}</a></td><td>${esc(l.what)}</td></tr>`).join('')}</tbody></table>`:''}
         ${pr?`<div class="subh">From project to product</div><div class="prod"><div><p class="vision">${esc(pr.vision)}</p><ul class="who">${(pr.who||[]).map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div><ol class="road">${(pr.roadmap||[]).map((r,i)=>`<li class="s-${esc(r.status)}"><i>${r.status==='done'?'✓':i+1}</i><span>${esc(r.step)}</span><small>${st[r.status]||''}</small></li>`).join('')}</ol></div>`:''}`;
     }
     return `${it.game&&!gameOk(it)?`<p class="game">Season game: <b>${esc(it.game)}</b></p>`:''}${it.story?`<div class="result story"><h4>The story of the season</h4><p>${esc(it.story)}</p></div>`:''}${it.responsibility?`<p class="resp"><b>My role: ${esc((it.roles||[]).join(', '))}.</b> ${esc(it.responsibility)}</p>`:''}
       <div class="cols"><div><h4>What I built</h4><p>${esc(it.built)}</p></div><div><h4>What I enjoyed</h4><p>${esc(it.enjoyed)}</p></div><div><h4>What I learned</h4>${learnedList(it)}</div></div>
-      ${design(it.design)}${pics(it)}${it.awards===false?'':`<div class="awards">${awards(it.awards)}</div>`}${it.nextStep?`<div class="result"><h4>What I want to do next</h4><p>${esc(it.nextStep)}</p></div>`:''}`;
+      ${design(it.design)}${dive(it.deepDive)}${pics(it)}${it.awards===false?'':`<div class="awards">${awards(it.awards)}</div>`}${it.nextStep?`<div class="result"><h4>What I want to do next</h4><p>${esc(it.nextStep)}</p></div>`:''}`;
   };
   const card=(it,band)=>`<details class="card${it.type==='capstone'?' capcard':''}" id="${esc(it.id)}" style="--band:${band}">
     <summary><span class="bar"></span><div><div class="kick"><b>${esc(it.stage)}</b> · ${esc(it.era)}${it.team?` · Team <b>${esc(it.team)}</b>${it.club?` · ${esc(it.club)}`:''}`:''}</div>${gameOk(it)?`<div class="gtitle">${esc(it.game)}</div>`:''}<h3>${esc(it.title)}</h3><p class="sum">${esc(it.type==='capstone'?(it.tagline||it.problem):(it.responsibility||it.built))}</p><div class="chips">${(it.roles||[]).map(r=>`<span>${esc(r)}</span>`).join('')}${it.design?(it.design.cad===false?'<span>Sketches</span>':'<span>CAD</span>'):''}</div></div><span class="more"><span class="o">Read more</span><span class="c">Close</span>${chev}</span></summary>
@@ -328,6 +357,7 @@ function startSite(){
   };
   addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
 
+  document.addEventListener('click',e=>{const b=e.target.closest('.codewrap .copy');if(!b)return;const t=b.closest('.codewrap').querySelector('code').textContent;try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy code',1500)},()=>{b.textContent='Select and copy'})}catch(_){b.textContent='Select and copy'}});
   const lb=$('lb');
   document.addEventListener('click',e=>{const b=e.target.closest('.ph.real');if(!b)return;$('lbImg').src=b.dataset.src;$('lbImg').alt=b.dataset.cap||'Photo';$('lbCap').textContent=b.dataset.cap||'';lb.showModal?lb.showModal():lb.setAttribute('open','')});
   $('lbX').addEventListener('click',()=>lb.close());
