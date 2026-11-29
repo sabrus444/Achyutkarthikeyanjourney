@@ -133,7 +133,7 @@ window.SITE = {
               id: "vex-ms-3", type: "vex", stage: "VEX V5", era: "2023 - 2024", team: "95070C", club: "Redwood Robotics",
               title: "Leading the team",
               roles: ["Team captain", "Coach", "Lead programmer"], game: "Over Under",
-              story: "I thought being captain would be fun, but it taught me much more: how to form a team, communicate with every member, and patiently teach our rookies so they stayed engaged. It was my last year of middle school VEX, so I set our biggest goal yet: the Excellence Award at the World Championship. It goes to one team that excels in matches and skills, keeps an outstanding engineering notebook, and works as one united team in the judges' interview. At Worlds, our team won the Design Award, which recognizes the engineering design process, and I accepted it on stage for my team.",
+              story: "I thought being captain would be fun, but it taught me much more: how to form a team, communicate with every member, and patiently teach our rookies so they stayed engaged. It was my last year of middle school VEX, so I set our biggest goal yet: the Excellence Award at the World Championship. It goes to one team that excels in matches and skills, keeps an outstanding engineering notebook, and works as one united team in the judges' interview. Our Excellence Award at the Gateway to the West Signature Event qualified us for Worlds, and at Worlds our team won the Design Award, which recognizes the engineering design process, and I accepted it on stage for my team.",
               responsibility: "As team captain and coach, I made sure everything was documented meticulously and that everyone on the team followed the engineering design process. I also coached our drive team in matches and led the programming: my autonomous programming skills run scored 163 points.",
               built: "Griffins Bot, our robot for Over Under, a game where robots score triballs into goals and elevate on a bar at the end of the match. I led the team through the season while still writing the robot's code.",
               enjoyed: "Helping teammates find their strengths and seeing the whole team improve.",
@@ -233,14 +233,14 @@ while(PID_dist_met() == false){
               },
               photos: [
                 { src: "photos/over-under-worlds-design-award.jpg", caption: "Accepting the Design Award for our team at VEX Worlds 2024" },
-                { src: "photos/over-under-gateway-excellence.jpg", caption: "With our Excellence Award trophy at Gateway to the West (Wheeling, WV, 2024)" },
+                { src: "photos/over-under-gateway-excellence.jpg", caption: "With the Excellence Award from the Gateway to the West Signature Event, which qualified us for Worlds (2024)" },
                 { src: "photos/over-under-robot-v1.jpg", caption: "Our first Over Under robot (July 2023)" },
                 { src: "photos/over-under-blocker.jpg", caption: "The improved blocker (December 2023)" },
                 { src: "photos/over-under-robot-final.jpg", caption: "Our final robot, painted blue (March 2024)" },
                 { src: "photos/over-under-world-skills.jpg", caption: "World skills rankings: 95070C at #21 with 315 points (Programming 163)" }
               ], awards: [
                 { name: "Design Award", event: "VEX Worlds Championship", year: "2023 - 2024" },
-                { name: "Excellence Award", event: "Gateway to the West, Wheeling, WV", year: "2023 - 2024" },
+                { name: "Excellence Award: qualified us for Worlds", event: "Gateway to the West Signature Event, Wheeling, WV", year: "2023 - 2024" },
                 { name: "Excellence Award", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
                 { name: "Tournament Champions", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
                 { name: "Tournament Finalists (2x)", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
