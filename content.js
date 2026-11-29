@@ -233,13 +233,15 @@ while(PID_dist_met() == false){
               },
               photos: [
                 { src: "photos/over-under-worlds-design-award.jpg", caption: "Accepting the Design Award for our team at VEX Worlds 2024" },
+                { src: "photos/over-under-gateway-excellence.jpg", caption: "With our Excellence Award trophy at Gateway to the West (Wheeling, WV, 2024)" },
                 { src: "photos/over-under-robot-v1.jpg", caption: "Our first Over Under robot (July 2023)" },
                 { src: "photos/over-under-blocker.jpg", caption: "The improved blocker (December 2023)" },
                 { src: "photos/over-under-robot-final.jpg", caption: "Our final robot, painted blue (March 2024)" },
                 { src: "photos/over-under-world-skills.jpg", caption: "World skills rankings: 95070C at #21 with 315 points (Programming 163)" }
               ], awards: [
                 { name: "Design Award", event: "VEX Worlds Championship", year: "2023 - 2024" },
-                { name: "Excellence Award (2x)", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
+                { name: "Excellence Award", event: "Gateway to the West, Wheeling, WV", year: "2023 - 2024" },
+                { name: "Excellence Award", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
                 { name: "Tournament Champions", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
                 { name: "Tournament Finalists (2x)", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
                 { name: "Robot Skills Champion", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
