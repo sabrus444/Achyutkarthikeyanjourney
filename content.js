@@ -242,6 +242,7 @@ while(PID_dist_met() == false){
                 { name: "Tournament Champions", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
                 { name: "Tournament Finalists (2x)", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
                 { name: "Robot Skills Champion", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
+                { name: "World #21 in Skills (315 points: Programming 163, Driver 152)", event: "VEX V5 Robotics Competition world skills rankings", year: "2023 - 2024" },
                 { name: "Qualified for Regionals and the VEX Worlds Championship", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
                 { name: "Season match record: 90 wins, 32 losses, 1 tie", event: "VEX V5 Robotics Competition", year: "2023 - 2024" }
               ]
