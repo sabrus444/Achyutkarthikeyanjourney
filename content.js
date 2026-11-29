@@ -135,7 +135,7 @@ window.SITE = {
               roles: ["Team captain", "Coach", "Lead programmer"], game: "Over Under",
               story: "I thought being captain would be fun, but it taught me much more: how to form a team, communicate with every member, and patiently teach our rookies so they stayed engaged. It was my last year of middle school VEX, so I set our biggest goal yet: the Excellence Award at the World Championship. It goes to one team that excels in matches and skills, keeps an outstanding engineering notebook, and works as one united team in the judges' interview. At Worlds, our team won the Design Award, which recognizes the engineering design process, and I accepted it on stage for my team.",
               responsibility: "As team captain and coach, I made sure everything was documented meticulously and that everyone on the team followed the engineering design process. I also coached our drive team in matches and led the programming.",
-              built: "Our robot for Over Under, a game where robots score triballs into goals and elevate on a bar at the end of the match. I led the team through the season while still writing the robot's code.",
+              built: "Griffins Bot, our robot for Over Under, a game where robots score triballs into goals and elevate on a bar at the end of the match. I led the team through the season while still writing the robot's code.",
               enjoyed: "Helping teammates find their strengths and seeing the whole team improve.",
               learned: ["How to form a team", "Communicating with every team member", "Patiently teaching rookies so they stay engaged", "Picking alliance partners by studying their game style and strategy", "Setting a big goal and working toward it as a team"],
               design: { tool: "Autodesk Inventor", how: "I designed our first Over Under robot in Autodesk Inventor before we built it. In June 2023 I CADed the drivetrain, the flatapult launcher and the intake, then built the robot from the model. Later I ran CAD training for our rookies so builders could follow the model for future iterations.", images: [
@@ -238,7 +238,12 @@ while(PID_dist_met() == false){
                 { src: "photos/over-under-robot-final.jpg", caption: "Our final robot, painted blue (March 2024)" }
               ], awards: [
                 { name: "Design Award", event: "VEX Worlds Championship", year: "2023 - 2024" },
-                { name: "Qualified for the VEX Worlds Championship", event: "VEX V5 Robotics Competition", year: "2023 - 2024" }
+                { name: "Excellence Award (2x)", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
+                { name: "Tournament Champions", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
+                { name: "Tournament Finalists (2x)", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
+                { name: "Robot Skills Champion", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
+                { name: "Qualified for Regionals and the VEX Worlds Championship", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
+                { name: "Season match record: 90 wins, 32 losses, 1 tie", event: "VEX V5 Robotics Competition", year: "2023 - 2024" }
               ]
             }
           ]
