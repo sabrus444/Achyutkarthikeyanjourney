@@ -320,6 +320,7 @@ function startSite(){
     }
     return `${it.game&&!gameOk(it)?`<p class="game">Season game: <b>${esc(it.game)}</b></p>`:''}${it.story?`<div class="result story"><h4>The story of the season</h4><p>${esc(it.story)}</p></div>`:''}${it.responsibility?`<p class="resp"><b>My role: ${esc((it.roles||[]).join(', '))}.</b> ${esc(it.responsibility)}</p>`:''}
       <div class="cols"><div><h4>What I built</h4><p>${esc(it.built)}</p></div><div><h4>What I enjoyed</h4><p>${esc(it.enjoyed)}</p></div><div><h4>What I learned</h4>${learnedList(it)}</div></div>
+      ${it.challenge?`<div class="result chal"><h4>What I found challenging</h4><p>${esc(it.challenge)}</p></div>`:''}
       ${design(it.design)}${dive(it.deepDive)}${pics(it)}${it.awards===false?'':`<div class="awards">${awards(it.awards)}</div>`}${news(it.news)}${news(it.links,'Team links')}${it.nextStep?`<div class="result"><h4>What I want to do next</h4><p>${esc(it.nextStep)}</p></div>`:''}`;
   };
   const card=(it,band)=>`<details class="card${it.type==='capstone'?' capcard':''}" id="${esc(it.id)}" style="--band:${band}">

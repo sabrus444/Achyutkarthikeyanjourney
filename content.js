@@ -12,6 +12,7 @@
    • Change any text between the quotes "like this".
    • nextStep: what you wanted to do next after that season
      (shown as "What I want to do next", at the end of the card).
+   • challenge: what you found hard and how you worked through it.
    • story: a short "story of the season" shown in a box at the top of the card.
    • responsibility: one or two sentences on what you were responsible for
      that season. It shows under your role and on the closed card.
@@ -269,9 +270,11 @@ while(PID_dist_met() == false){
               roles: ["Rookie member", "Summer workshop instructor"], game: "Reefscape",
               responsibility: "I joined the team as a rookie and helped teach community kids coding and robot building at the club's summer workshop, which raised money for our 2025 season.",
               story: "After middle school VEX, I wanted to explore FRC to learn how autonomous routines and control systems work on full-size robots.",
-              built: "Worked on a full-size FRC robot with Peninsula Robotics (FRC Team 6036) for Reefscape, the 2025 game where alliances score coral, harvest algae and climb the barge cages at the end of the match.",
-              enjoyed: "Working at a much bigger scale, with real machining and a large team.",
-              learned: ["How big engineering teams split up the work", "Larger motors, metal parts and safety", "The full engineering design process"],
+              built: "My rookie season with Peninsula Robotics (FRC Team 6036), working on a full-size robot for Reefscape, the 2025 game where alliances score coral, harvest algae and climb the barge cages at the end of the match.",
+              enjoyed: "Add what you enjoyed most in your rookie FRC season.",
+              challenge: "Add what you found hard to understand as a rookie, and how you worked through it.",
+              nextStep: "Add why you went back to VEX for sophomore year.",
+              learned: ["Teaching younger students coding and robot building", "Add what you learned about autons on a full-size robot", "Add what you learned about FRC control systems"],
                             photos: [
                 { src: "photos/frc-6036-reefscape-robot-full.jpg", caption: "Team 6036's Reefscape robot on the competition field (2025)" }
               ], links: [
