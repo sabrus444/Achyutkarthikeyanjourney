@@ -264,10 +264,10 @@ while(PID_dist_met() == false){
           intro: "Full-size robots, back to VEX, and a robot of my own: Ball Boy.",
           items: [
             {
-              id: "frc", type: "frc", stage: "FRC", era: "2024 - 2025",
+              id: "frc", type: "frc", stage: "FRC", era: "2024 - 2025", team: "6036", club: "Peninsula Robotics",
               title: "Going full size with FRC",
               roles: ["Team member"], game: "Reefscape",
-              built: "Worked on a full-size FRC robot with a private robotics club for Reefscape, the 2025 game where alliances score coral, harvest algae and climb the barge cages at the end of the match.",
+              built: "Worked on a full-size FRC robot with Peninsula Robotics (FRC Team 6036) for Reefscape, the 2025 game where alliances score coral, harvest algae and climb the barge cages at the end of the match.",
               enjoyed: "Working at a much bigger scale, with real machining and a large team.",
               learned: ["How big engineering teams split up the work", "Larger motors, metal parts and safety", "The full engineering design process"],
               design: { tool: "CAD tool used", how: "Describe your part in designing the FRC robot.", images: [] },
