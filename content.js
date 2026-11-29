@@ -272,7 +272,10 @@ while(PID_dist_met() == false){
               enjoyed: "Working at a much bigger scale, with real machining and a large team.",
               learned: ["How big engineering teams split up the work", "Larger motors, metal parts and safety", "The full engineering design process"],
               design: { tool: "CAD tool used", how: "Describe your part in designing the FRC robot.", images: [] },
-              photos: [], awards: []
+              photos: [], links: [
+                { title: "Peninsula Robotics: Our Journey (2025 season)", source: "team6036.com", note: "I'm in the 2025 team photo with our robot", url: "https://www.team6036.com/our-journey-1" }
+              ],
+              awards: []
             },
             {
               id: "vex-hs", type: "vex", stage: "VEX V5", era: "Sophomore year",
