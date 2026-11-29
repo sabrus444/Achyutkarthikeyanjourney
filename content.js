@@ -267,6 +267,7 @@ while(PID_dist_met() == false){
               id: "frc", type: "frc", stage: "FRC", era: "2024 - 2025", team: "6036", club: "Peninsula Robotics",
               title: "Going full size with FRC",
               roles: ["Team member"], game: "Reefscape",
+              story: "After middle school VEX, I wanted to explore FRC to learn how autonomous routines and control systems work on full-size robots.",
               built: "Worked on a full-size FRC robot with Peninsula Robotics (FRC Team 6036) for Reefscape, the 2025 game where alliances score coral, harvest algae and climb the barge cages at the end of the match.",
               enjoyed: "Working at a much bigger scale, with real machining and a large team.",
               learned: ["How big engineering teams split up the work", "Larger motors, metal parts and safety", "The full engineering design process"],
