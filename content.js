@@ -275,9 +275,14 @@ while(PID_dist_met() == false){
                             photos: [
                 { src: "photos/frc-6036-reefscape-robot-full.jpg", caption: "Team 6036's Reefscape robot on the competition field (2025)" }
               ], links: [
-                { title: "Peninsula Robotics: Our Journey (2025 season)", source: "team6036.com", note: "I'm in the 2025 team photo with our robot", url: "https://www.team6036.com/our-journey-1" }
+                { title: "Peninsula Robotics: Our Journey (2025 season)", source: "team6036.com", note: "I'm in the 2025 team photo with our robot", url: "https://www.team6036.com/our-journey-1" },
+                { title: "Team 6036 2025 results", source: "The Blue Alliance", note: "match results and videos", url: "https://www.thebluealliance.com/team/6036/2025" }
               ],
-              awards: []
+              awards: [
+                { name: "Autonomous Award", event: "San Francisco Regional", year: "2025" },
+                { name: "Competed at the Canadian Pacific, San Francisco and Central Valley Regionals, plus CalGames and Chezy Champs", event: "FIRST Robotics Competition", year: "2025" },
+                { name: "Season record in official play: 29 wins, 14 losses", event: "FIRST Robotics Competition", year: "2025" }
+              ]
             },
             {
               id: "vex-hs", type: "vex", stage: "VEX V5", era: "Sophomore year",
