@@ -19,6 +19,8 @@
        { src: "photos/my-robot.jpg", caption: "What this shows" },
    • Video: same as a photo, with an .mp4 file, e.g.
        { src: "photos/my-video.mp4", caption: "What it shows" },
+   • News: inside news: [ ] add
+       { title: "Headline", source: "Site", date: "Date", url: "https://..." },
    • Award: inside awards: [ ] add
        { name: "Award name", event: "Event name", year: "2026" },
      No awards for a step? Write  awards: false  to hide the awards line.
@@ -238,7 +240,10 @@ while(PID_dist_met() == false){
                 { src: "photos/over-under-blocker.jpg", caption: "The improved blocker (December 2023)" },
                 { src: "photos/over-under-robot-final.jpg", caption: "Our final robot, painted blue (March 2024)" },
                 { src: "photos/over-under-world-skills.jpg", caption: "World skills rankings: 95070C at #21 with 315 points (Programming 163)" }
-              ], awards: [
+              ], news: [
+                { title: "Middle school students compete in inaugural 'Gateway to the West' robotics competition", source: "WTOV9", date: "February 1, 2024", note: "the event where we won the Excellence Award", url: "https://wtov9.com/news/local/middle-school-students-compete-in-inaugural-gateway-to-the-west-robotics-competition" }
+              ],
+              awards: [
                 { name: "Design Award", event: "VEX Worlds Championship", year: "2023 - 2024" },
                 { name: "Excellence Award: qualified us for Worlds", event: "Gateway to the West Signature Event, Wheeling, WV", year: "2023 - 2024" },
                 { name: "Excellence Award", event: "VEX V5 Robotics Competition", year: "2023 - 2024" },
